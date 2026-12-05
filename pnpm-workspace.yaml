@@ -43,16 +43,25 @@ overrides:
   braces: npm:@dieub/braces-depth-guard@3.0.3-pn.0
   '@hono/node-server': ^2.1.6
   '@modelcontextprotocol/sdk': ^1.32.0
+  # GHSA-ghv9-86vm-4v8m (critical), GHSA-m6qr-m48x-3xhh, GHSA-w3gc-668g-rf8f: Windows command injection.
+  cross-spawn: ^7.1.2
   body-parser: ^2.4.0
-  dompurify: ^3.4.17
+  # GHSA-hrxw-jjj6-2g2j, GHSA-qm7q-q8h9-jg8q: SAFE_FOR_TEMPLATES bypass in Monaco's sanitizer.
+  # Required: monaco-editor pins dompurify to exactly 3.2.7, which carries 24 advisories.
+  dompurify: ^3.5.0
   esbuild: ^0.28.1
   fast-copy: ^3.1.0
   fast-uri: ^3.1.9
   happy-dom: ^21.0.4
+  # GHSA-4m76-xfj5-7975, GHSA-h7mg-cq63-vhpq, GHSA-46wx-v44x-9hh2, GHSA-4h7h-rv7c-7m2v, GHSA-3gg2-335m-rxc6:
+  # routing/validation bypasses and CSS helper escaping. Dev-only path (MCP plugin is non-production).
+  hono: ^4.13.16
   ip-address: ^10.7.4
   js-cookie: ^3.0.7
   nodemailer: ^10.1.4
   postcss-selector-parser: ^6.1.5
+  # GHSA-37g9-w4hg-h9qr: memory exhaustion via unbounded pong responses. Reached through libsql WebSocket client.
+  ws: ^8.23.0
   proxy-addr: ^2.0.8
   qs: ^6.16.1
   source-map-js: ^1.2.2
