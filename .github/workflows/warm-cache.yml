@@ -5,6 +5,10 @@ on:
     branches:
       - main
 
+concurrency:
+  group: warm-cache-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   warm:
     name: Warm homepage cache
@@ -30,7 +34,12 @@ jobs:
               exit 0
             fi
 
-            if [ "$STATE" = "ERROR" ] || [ "$STATE" = "CANCELED" ]; then
+            if [ "$STATE" = "CANCELED" ]; then
+              echo "Deployment superseded by a newer commit; skipping cache warm."
+              exit 0
+            fi
+
+            if [ "$STATE" = "ERROR" ]; then
               echo "Deployment failed with state: $STATE"
               exit 1
             fi
