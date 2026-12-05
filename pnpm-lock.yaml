@@ -6,26 +6,15 @@ settings:
 
 overrides:
   braces: npm:@dieub/braces-depth-guard@3.0.3-pn.0
-  '@hono/node-server': ^2.1.6
   '@modelcontextprotocol/sdk': ^1.32.0
   cross-spawn: ^7.1.2
-  body-parser: ^2.4.0
   dompurify: ^3.5.0
   esbuild: ^0.28.1
-  fast-copy: ^3.1.0
-  fast-uri: ^3.1.9
   happy-dom: ^21.0.4
   hono: ^4.13.16
-  ip-address: ^10.7.4
   js-cookie: ^3.0.7
-  nodemailer: ^10.1.4
   postcss-selector-parser: ^6.1.5
   ws: ^8.23.0
-  proxy-addr: ^2.0.8
-  qs: ^6.16.1
-  source-map-js: ^1.2.2
-  undici@6: ^6.29.1
-  undici@7: ^7.30.1
   '@vercel/cli-config>zod': ^4.6.6
 
 importers:
